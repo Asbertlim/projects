@@ -23,13 +23,9 @@ st.set_page_config(
 
 MODEL_URL = (
     "https://github.com/Asbertlim/projects/releases/download/"
-    "YOUR_RELEASE_TAG/stress_detector_model.zip"
+    "v1.0-stress-detector/stress_detector_model.zip"
 )
 
-# Your training folders are named:
-# dilated and normal.
-# Keras directory-based loading normally sorts
-# these alphabetically.
 CLASS_NAMES = ["dilated", "normal"]
 
 # Set this to True if your training code divided
