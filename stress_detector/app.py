@@ -22,7 +22,7 @@ st.set_page_config(
 # ==========================================
 
 MODEL_URL = (
-    "https://github.com/Asbertlim/projects/archive/refs/tags/v1.0.zip"
+    "https://github.com/Asbertlim/projects/releases/download/v1.0/stress_detector.zip"
 )
 
 CLASS_NAMES = ["dilated", "normal"]
