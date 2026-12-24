@@ -41,30 +41,50 @@ NORMALIZE_IMAGES = True
 # 3. DOWNLOAD AND LOAD MODEL
 # ==========================================
 
+
+import tempfile
+import os
+
 @st.cache_resource
 def load_model():
 
     response = requests.get(MODEL_URL, timeout=120)
     response.raise_for_status()
 
-    zip_file = zipfile.ZipFile(io.BytesIO(response.content))
+    with zipfile.ZipFile(io.BytesIO(response.content)) as zip_file:
 
-    keras_files = [
-        name for name in zip_file.namelist()
-        if name.endswith(".keras")
-    ]
+        keras_files = [
+            name for name in zip_file.namelist()
+            if name.endswith(".keras")
+        ]
 
-    if not keras_files:
-        raise ValueError("No .keras model found in ZIP file.")
+        if not keras_files:
+            raise ValueError("No .keras model found in ZIP file.")
 
-    model_bytes = zip_file.read(keras_files[0])
+        model_bytes = zip_file.read(keras_files[0])
 
-    model = tf.keras.models.load_model(
-        io.BytesIO(model_bytes),
-        compile=False
-    )
+    temp_path = None
 
-    return model
+    try:
+        with tempfile.NamedTemporaryFile(
+            suffix=".keras",
+            delete=False
+        ) as temp_file:
+
+            temp_file.write(model_bytes)
+            temp_path = temp_file.name
+
+        model = tf.keras.models.load_model(
+            temp_path,
+            compile=False
+        )
+
+        return model
+
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            os.remove(temp_path)
+
 
 
 # ==========================================
