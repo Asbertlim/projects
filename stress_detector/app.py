@@ -190,6 +190,8 @@ st.markdown(
     Upload an eye image to let our trained
     Convolutional Neural Network classify the
     pupil as **Normal** or **Dilated**.
+    **Normal** indicates normal condition whereas
+    **Dilated** indicates stress condition.
     """
 )
 
