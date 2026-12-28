@@ -13,7 +13,6 @@ from PIL import Image
 
 st.set_page_config(
     page_title="Stress Detector",
-    page_icon="👁️",
     layout="centered"
 )
 
@@ -181,7 +180,7 @@ def predict_image(image, model):
 # 6. STREAMLIT USER INTERFACE
 # ==========================================
 
-st.title("👁️ Stress Detector")
+st.title("Stress Detector")
 
 st.markdown(
     """
@@ -189,7 +188,7 @@ st.markdown(
 
     Upload an eye image to let our trained
     Convolutional Neural Network classify the
-    pupil as **Normal** or **Dilated**.
+    pupil as **Normal** or **Dilated**. 
     **Normal** indicates normal condition whereas
     **Dilated** indicates stress condition.
     """
