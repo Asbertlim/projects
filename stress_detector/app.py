@@ -252,7 +252,7 @@ if uploaded_file is not None:
 
             if predicted_class == "dilated":
 
-                st.warning("Prediction: DILATED")
+                st.warning("Prediction: Stress Detected")
 
             else:
 
